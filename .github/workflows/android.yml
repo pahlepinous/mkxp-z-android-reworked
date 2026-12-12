@@ -40,8 +40,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        abi: [ armeabi-v7a, arm64-v8a, x86, x86_64 ]
-
+        abi: 
     steps:
       - uses: actions/checkout@v4
         with:
@@ -96,7 +95,7 @@ jobs:
       - name: Build native dependencies
         if: steps.cache-native.outputs.cache-hit != 'true'
         working-directory: app/jni
-        run: make ABI=${{ matrix.abi }}
+        run: make ABI=${{ matrix.abi }} CFLAGS="-O3" CXXFLAGS="-O3"
 
       - name: Check 16 KB ELF alignment (64-bit)
         if: matrix.abi == 'arm64-v8a' || matrix.abi == 'x86_64'
