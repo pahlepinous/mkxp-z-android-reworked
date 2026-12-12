@@ -196,7 +196,7 @@ jobs:
       - name: Build APKs
         run: |
           chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon --stacktrace
+          ./gradlew assembleRelease -PmkxpAbis=arm64-v8a --no-daemon --stacktrace
 
       - name: Check 16 KB alignment of packaged libraries
         run: |
